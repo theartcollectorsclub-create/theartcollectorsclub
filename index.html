@@ -10,8 +10,8 @@
 :root{--bg:#F6F3EC;--paper:#FBF9F4;--ink:#15130F;--mute:#7B766B;--line:#D8D1C3;--accent:#8C6D3F;--on-accent:#FFFFFF;--water:#DEE1E0;--ph:#E7E2D7;--soft:#ECE7DC;--dk:#12110F;--dk-ink:#EFEAE0;--dk-mute:#A39D90;--dk-line:#3A362F;--gold:#C9A66B;
 --serif:"Cormorant Garamond",Garamond,"Times New Roman",serif;--sans:"Jost","Helvetica Neue",Helvetica,Arial,sans-serif;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F0E0C;--paper:#171512;--ink:#EFEAE0;--mute:#A39D90;--line:#2F2C26;--accent:#C9A66B;--on-accent:#15130F;--water:#1C2123;--ph:#1E1C18;--soft:#161411;--dk:#0A0908;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0F0E0C;--paper:#171512;--ink:#EFEAE0;--mute:#A39D90;--line:#2F2C26;--accent:#C9A66B;--on-accent:#15130F;--water:#1C2123;--ph:#1E1C18;--soft:#161411;--dk:#0A0908;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F0E0C;--paper:#171512;--ink:#EFEAE0;--mute:#A39D90;--line:#2F2C26;--accent:#C9A66B;--on-accent:#15130F;--water:#1C2123;--park:#1F2A20;--wat:#2E4650;--ph:#1E1C18;--soft:#161411;--dk:#0A0908;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F0E0C;--paper:#171512;--ink:#EFEAE0;--mute:#A39D90;--line:#2F2C26;--accent:#C9A66B;--on-accent:#15130F;--water:#1C2123;--park:#1F2A20;--wat:#2E4650;--ph:#1E1C18;--soft:#161411;--dk:#0A0908;color-scheme:dark}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.7 var(--sans)}
@@ -58,18 +58,27 @@ input{width:100%;padding:10px 0;font:300 17px var(--sans);background:transparent
 .btn:hover{background:var(--ink);color:var(--bg)}
 .mapgrid{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:start}
 .mapsvg{width:100%;height:auto;display:block;background:var(--paper);border:1px solid var(--line)}
-.river{fill:none;stroke:var(--water);stroke-width:10;stroke-linecap:round}
-.ring{fill:none;stroke:var(--line);stroke-width:1.2}
-.parkf{fill:var(--line);opacity:.55}
-.lbl{font:italic 400 15px var(--serif);fill:var(--mute)}
+.m-blk{fill:var(--soft)}
+.m-park{fill:var(--park,#DCE3D2)}
+.m-water{fill:none;stroke:var(--wat,#B9CCD3);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.m-basin{fill:var(--wat,#B9CCD3)}
+.m-wall{fill:none;stroke:var(--line);stroke-width:9;stroke-linejoin:round}
+.m-wall2{fill:none;stroke:var(--paper);stroke-width:5;stroke-linejoin:round}
+.m-road{fill:none;stroke:var(--line);stroke-width:2.5;stroke-linecap:round}
+.m-area{font:italic 400 15px var(--serif);fill:var(--mute);text-anchor:middle;letter-spacing:.02em}
+.m-land{font:400 9.5px var(--sans);fill:var(--mute);letter-spacing:.14em;text-transform:uppercase;text-anchor:middle}
+.m-duomo{fill:var(--accent)}
+.pin .m-off{font:400 10px var(--sans);fill:var(--mute);letter-spacing:.12em;text-transform:uppercase}
 .pin{cursor:pointer}
-.pin .sh{fill:var(--ink);stroke:var(--paper);stroke-width:2}
-.pin.M .sh{fill:var(--paper);stroke:var(--accent);stroke-width:2}
-.pin text{font:400 10px var(--sans);fill:var(--paper);text-anchor:middle;pointer-events:none}
-.pin.M text{fill:var(--ink)}
-.pin.on .sh{fill:var(--accent);stroke:var(--accent)}
-.pin.on text{fill:var(--on-accent)}
-.pin .name{font:500 13px var(--sans);fill:var(--ink);text-anchor:start;paint-order:stroke;stroke:var(--paper);stroke-width:4px}
+.pin .sh{fill:var(--ink);stroke:var(--paper);stroke-width:2.5}
+.pin.M .sh{fill:var(--paper);stroke:var(--accent);stroke-width:2.5}
+.pin .n{font:500 10.5px var(--sans);fill:var(--paper);text-anchor:middle;pointer-events:none}
+.pin.M .n{fill:var(--accent)}
+.pin:hover .sh{fill:var(--accent);stroke:var(--paper)}
+.pin:hover .n{fill:var(--on-accent)}
+.pin.on .sh{fill:var(--accent);stroke:var(--paper)}
+.pin.on .n{fill:var(--on-accent)}
+.pin .name{font:500 13px var(--sans);fill:var(--ink);text-anchor:start;paint-order:stroke;stroke:var(--paper);stroke-width:5px;stroke-linejoin:round}
 .pin .name.end{text-anchor:end}
 .info{border-top:1px solid var(--accent);padding:18px 0 26px;margin-bottom:10px;min-height:124px}
 .info h3{font:300 32px/1.1 var(--serif);margin:0 0 6px}
@@ -80,7 +89,7 @@ input{width:100%;padding:10px 0;font:300 17px var(--sans);background:transparent
 .gl button{display:flex;gap:16px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:11px 0;font:300 17px var(--sans);color:var(--ink);cursor:pointer}
 .gl button:hover{color:var(--accent)}
 .gl button[aria-pressed="true"]{color:var(--accent);font-weight:400}
-.legend{display:flex;gap:12px;align-items:center;justify-content:center;color:var(--mute);font-size:15px;margin:-22px 0 40px}.pin.P .sh{stroke:var(--accent);stroke-width:3}.badge{margin-left:auto;font:400 10px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent);align-self:center}.num{flex:0 0 24px;color:var(--mute);font-size:13px}
+.legend{display:flex;gap:12px;align-items:center;justify-content:center;color:var(--mute);font-size:15px;margin:-22px 0 40px}.pin.P .sh{stroke:var(--accent);stroke-width:3}.badge{margin-left:auto;font:400 10px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent);align-self:center}.num{flex:0 0 24px;color:var(--mute);font-size:13px}.gl .ar{display:block;font-size:13px;color:var(--mute)}
 .about{display:grid;grid-template-columns:1.1fr .9fr;gap:88px;align-items:start}
 .about h2{font:300 clamp(52px,7vw,104px)/.95 var(--serif);margin:0 0 40px}
 .about p{margin:0 0 24px;font-size:19px;line-height:1.75;max-width:58ch}
@@ -100,7 +109,7 @@ footer{padding:48px 0 64px;display:grid;grid-template-columns:1.4fr 1fr;gap:40px
 footer b{display:block;color:var(--ink);font:400 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;margin-bottom:10px}
 footer a{color:var(--ink)}
 @media (max-width:960px){header{grid-template-columns:1fr;justify-items:center}.logo,.langs,.tabs{grid-column:1;grid-row:auto;justify-self:center}.logo{order:1}.tabs{order:2;gap:28px}.langs{order:3}.cards{grid-template-columns:repeat(2,1fr)}.benefits{grid-template-columns:1fr 1fr;gap:20px 40px}}
-@media (max-width:720px){.wrap{padding:0 22px}.logo{font-size:14px;letter-spacing:.22em}.mapgrid,.about,.pitch .top,footer{grid-template-columns:1fr;gap:36px}.cards,.benefits{grid-template-columns:1fr}.addbox{grid-template-columns:1fr}.hero{aspect-ratio:4/3}.about .pic{aspect-ratio:4/3}.intro{padding:56px 0 40px}.panel{padding:48px 0 72px}.pitch{padding:72px 0}}
+@media (max-width:720px){.gl{max-height:none}.wrap{padding:0 22px}.logo{font-size:14px;letter-spacing:.22em}.mapgrid,.about,.pitch .top,footer{grid-template-columns:1fr;gap:36px}.cards,.benefits{grid-template-columns:1fr}.addbox{grid-template-columns:1fr}.hero{aspect-ratio:4/3}.about .pic{aspect-ratio:4/3}.intro{padding:56px 0 40px}.panel{padding:48px 0 72px}.pitch{padding:72px 0}}
 </style>
 </head>
 <body>
@@ -135,18 +144,7 @@ footer a{color:var(--ink)}
   <div class="chips" id="mchips"></div>
   <p class="legend"><svg width="26" height="26" viewBox="-13 -13 26 26" aria-hidden="true"><circle r="12" fill="var(--accent)" opacity=".28"/><circle r="6" fill="var(--ink)" stroke="var(--accent)" stroke-width="2.5"/></svg><span data-i="partner_note"></span></p>
   <div class="mapgrid">
-    <svg class="mapsvg" id="mapsvg" viewBox="0 0 620 790" role="img">
-      <path class="parkf" d="M120 470 L215 455 L225 535 L135 550 Z"/>
-      <path class="river" d="M205 712 C 170 740, 140 760, 110 790"/>
-      <path class="river" d="M215 715 C 235 745, 250 765, 262 790"/>
-      <circle class="ring" cx="270" cy="583" r="115"/>
-      <circle class="ring" cx="270" cy="583" r="270"/>
-      <text class="lbl" x="118" y="448">Parco Sempione</text>
-      <text class="lbl" x="60" y="768">Navigli</text>
-      <text class="lbl" x="282" y="606">Duomo</text>
-      <circle cx="270" cy="583" r="3" fill="var(--mute)"/>
-      <g id="pins"></g>
-    </svg>
+    <svg class="mapsvg" id="mapsvg" viewBox="0 0 640 640" role="img"><g id="base"></g><g id="pins"></g></svg>
     <div>
       <div class="info" id="info"></div>
       <div class="gl" id="gl"></div>
@@ -213,8 +211,8 @@ save:"Save",saved:"Saved",remove:"Remove",
 note_events:"Listings from our Instagram, @art_collectorsclub. Dates and hours can change, so check with the venue before you go.",until:"Until",from:"From",
 m_All:"All venues",partner_note:"Galleries and museums that sign up are highlighted on the map, so they stand out.",partner_badge:"Featured partner",m_G:"Galleries",m_M:"Museums and institutions",
 sel_h:"Select a venue",sel_p:"Choose a pin or a name from the list to see its address.",directions:"Get directions",
-note_map:"Schematic map. Positions are approximate and not to scale. Use the directions link for the exact location.",
-map_aria:"Schematic map of Milan showing 20 galleries and 10 museums",
+note_map:"Illustrated map of central Milan. Positions are approximate: use the directions link for the exact location.",
+map_aria:"Map of central Milan showing 10 galleries and 5 museums",
 empty_cal:"Your calendar is empty. Save events from the Events tab, or add your own below.",
 add_label:"Add your own entry",add_ph:"Dinner after the opening",date:"Date",time:"Time",add:"Add",yours:"Your entry",nothing:"Nothing here yet.",
 about_h:"Who we are",
@@ -240,8 +238,8 @@ save:"Salva",saved:"Salvato",remove:"Rimuovi",
 note_events:"Eventi dal nostro Instagram, @art_collectorsclub. Date e orari possono cambiare: verificate con la sede prima di andare.",until:"Fino al",from:"Dal",
 m_All:"Tutti i luoghi",partner_note:"Le gallerie e i musei che si iscrivono sono evidenziati sulla mappa, così si distinguono.",partner_badge:"Partner in evidenza",m_G:"Gallerie",m_M:"Musei e istituzioni",
 sel_h:"Seleziona un luogo",sel_p:"Scegli un segnaposto o un nome dall’elenco per vedere l’indirizzo.",directions:"Indicazioni stradali",
-note_map:"Mappa schematica. Le posizioni sono approssimative e non in scala. Usa il link delle indicazioni per la posizione esatta.",
-map_aria:"Mappa schematica di Milano con 20 gallerie e 10 musei",
+note_map:"Mappa illustrata del centro di Milano. Le posizioni sono approssimative: usa il link delle indicazioni per la posizione esatta.",
+map_aria:"Mappa del centro di Milano con 10 gallerie e 5 musei",
 empty_cal:"Il tuo calendario è vuoto. Salva gli eventi dalla scheda Eventi oppure aggiungi i tuoi qui sotto.",
 add_label:"Aggiungi un tuo impegno",add_ph:"Cena dopo l’inaugurazione",date:"Data",time:"Ora",add:"Aggiungi",yours:"Il tuo impegno",nothing:"Ancora niente qui.",
 about_h:"Chi siamo",
@@ -279,36 +277,21 @@ var EV=[
 {id:108,n:"Marina Abramović",s:"She performs as her own avatar",v:"Palazzo Citterio",a:"Brera",c:"Exhibition",d:"2026-11-19"}
 ];
 var V=[
-["Massimo De Carlo","Viale Lombardia 17, 20131 Milano",45.4785,9.2260,"G"],
-["Lia Rumma","Via Stilicone 19, 20154 Milano",45.4880,9.1860,"G"],
-["Raffaella Cortese","Via Stradella 7-4-1, 20129 Milano",45.4940,9.2135,"G"],
-["Cardi Gallery","Corso di Porta Nuova 38, 20121 Milano",45.4755,9.1885,"G"],
-["Antonio Colombo Arte Contemporanea","Via Solferino 44, 20121 Milano",45.4780,9.1860,"G"],
-["Giò Marconi","Via Tadino 15, 20124 Milano",45.4770,9.2065,"G"],
-["Monica De Cardenas","Via Francesco Viganò 4, 20124 Milano",45.4795,9.2040,"G"],
-["Galleria Continua","Via Privata Giovanni Ventura 15, 20134 Milano",45.4845,9.2400,"G"],
-["Galleria Kaufmann Repetto","Via di Porta Tenaglia 7, 20121 Milano",45.4735,9.1800,"G"],
-["Dep Art Gallery","Via Comelico 40, 20135 Milano",45.4540,9.2070,"G"],
-["SpazioA Milano","Via Amatore Sciesa 4, 20135 Milano",45.4535,9.2020,"G"],
-["Poggiali","Foro Buonaparte 52, 20121 Milano",45.4685,9.1790,"G"],
-["M77 Gallery","Via Mecenate 77, 20138 Milano",45.4400,9.2350,"G"],
-["ABC-ARTE ONE OF","Via Santa Croce 21, 20122 Milano",45.4560,9.1760,"G"],
-["Federica Schiavo Gallery","Via Barozzi 8, 20122 Milano",45.4695,9.1985,"G"],
-["Clima Gallery","Via Stradella 5, 20129 Milano",45.4925,9.2120,"G"],
-["A Arte Invernizzi","Via Domenico Scarlatti 12, 20124 Milano",45.4860,9.2040,"G"],
-["Fabbrica Eos","Piazzale Baiamonti 2, 20154 Milano",45.4850,9.1790,"G"],
-["Bel Ami","Via San Vittore 6, 20123 Milano",45.4590,9.1700,"G"],
-["ZERO... Gallery","Viale Premuda 46, 20129 Milano",45.4600,9.2060,"G"],
-["Fondazione Prada","Largo Isarco 2, 20139 Milano",45.4440,9.2030,"M"],
-["Pirelli HangarBicocca","Via Chiese 2, 20126 Milano",45.5210,9.2130,"M"],
-["PAC – Padiglione d’Arte Contemporanea","Via Palestro 14, 20121 Milano",45.4730,9.1965,"M"],
-["Pinacoteca di Brera","Via Brera 28, 20121 Milano",45.4720,9.1880,"M"],
-["Museo del Novecento","Piazza Duomo 8 / Via Marconi 1, 20122 Milano",45.4640,9.1890,"M"],
-["GAM – Galleria d’Arte Moderna","Via Palestro 16, 20121 Milano",45.4712,9.1985,"M"],
-["MUDEC – Museo delle Culture","Via Tortona 56, 20144 Milano",45.4515,9.1620,"M"],
-["Triennale Milano","Viale Emilio Alemagna 6, 20121 Milano",45.4725,9.1740,"M"],
-["Gallerie d’Italia","Piazza della Scala 6, 20121 Milano",45.4673,9.1895,"M"],
-["Armani/Silos","Via Bergognone 40, 20144 Milano",45.4470,9.1600,"M"]
+["Massimo De Carlo","Viale Lombardia 17, 20131 Milano",45.4808,9.2250,"G","Città Studi"],
+["Lia Rumma","Via Stilicone 19, 20154 Milano",45.4918,9.1702,"G","Monumentale"],
+["Raffaella Cortese","Via Stradella 7, 20129 Milano",45.4848,9.2140,"G","Loreto"],
+["Kaufmann Repetto","Via di Porta Tenaglia 7, 20121 Milano",45.4762,9.1808,"G","Brera"],
+["Giò Marconi","Via Tadino 15, 20124 Milano",45.4788,9.2078,"G","Porta Venezia"],
+["Monica De Cardenas","Via Francesco Viganò 4, 20124 Milano",45.4838,9.1905,"G","Porta Nuova"],
+["Cardi Gallery","Corso di Porta Nuova 38, 20121 Milano",45.4778,9.1918,"G","Brera"],
+["A Arte Invernizzi","Via Domenico Scarlatti 12, 20124 Milano",45.4822,9.2108,"G","Porta Venezia"],
+["Galleria Christian Stein","Corso Monforte 23, 20122 Milano",45.4662,9.2002,"G","San Babila"],
+["ZERO...","Viale Premuda 46, 20129 Milano",45.4622,9.2082,"G","Porta Vittoria"],
+["Fondazione Prada","Largo Isarco 2, 20139 Milano",45.4446,9.2049,"M","Porta Romana"],
+["Pinacoteca di Brera","Via Brera 28, 20121 Milano",45.4719,9.1880,"M","Brera"],
+["Museo del Novecento","Piazza Duomo 8, 20122 Milano",45.4634,9.1897,"M","Duomo"],
+["Triennale Milano","Viale Emilio Alemagna 6, 20121 Milano",45.4722,9.1735,"M","Parco Sempione"],
+["Pirelli HangarBicocca","Via Chiese 2, 20126 Milano",45.5207,9.2180,"M","Bicocca"]
 ];
 V.sort(function(a,b){if(a[4]!==b[4])return a[4]==="G"?-1:1;return a[0].localeCompare(b[0],"it",{sensitivity:"base"})});
 var PARTNERS=[]; /* add a venue name here once it signs up, e.g. "Cardi Gallery" */
@@ -355,22 +338,55 @@ function render(){
   m.innerHTML=all.length?all.map(function(e){return card(e,'<button class="rm" data-r="'+(e.mi!==undefined?"m"+e.mi:e.id)+'">'+t("remove")+'</button>')}).join(""):'<div class="empty">'+t("empty_cal")+'</div>';
   renderMap();
 }
+/* Map of central Milan. Coordinates are lat,lon; mp() projects them onto the 640×640 drawing. */
+function mp(la,lo){return [(lo-9.155)*8000,(45.4975-la)*11404]}
+function sm(pts,closed){var P=pts.map(function(p){return mp(p[0],p[1])}),n=P.length,d="M"+P[0][0].toFixed(1)+","+P[0][1].toFixed(1);
+  for(var i=0;i<(closed?n:n-1);i++){var p0=P[(i-1+n)%n],p1=P[i],p2=P[(i+1)%n],p3=P[(i+2)%n];
+    if(!closed){p0=P[Math.max(i-1,0)];p3=P[Math.min(i+2,n-1)]}
+    d+="C"+(p1[0]+(p2[0]-p0[0])/6).toFixed(1)+","+(p1[1]+(p2[1]-p0[1])/6).toFixed(1)+" "+(p2[0]-(p3[0]-p1[0])/6).toFixed(1)+","+(p2[1]-(p3[1]-p1[1])/6).toFixed(1)+" "+p2[0].toFixed(1)+","+p2[1].toFixed(1)}
+  return d+(closed?"Z":"")}
+function drawBase(){
+  var walls=[[45.4797,9.1875],[45.4805,9.1985],[45.4745,9.2052],[45.4680,9.2078],[45.4612,9.2070],[45.4522,9.2010],[45.4508,9.1925],[45.4512,9.1845],[45.4527,9.1790],[45.4588,9.1706],[45.4665,9.1688],[45.4760,9.1733],[45.4825,9.1810]];
+  var navigli=[[45.4745,9.1880],[45.4728,9.1955],[45.4700,9.1992],[45.4645,9.2010],[45.4590,9.1975],[45.4556,9.1915],[45.4574,9.1840],[45.4615,9.1777],[45.4665,9.1755],[45.4716,9.1810]];
+  var park=[[45.4705,9.1797],[45.4748,9.1772],[45.4764,9.1724],[45.4722,9.1698],[45.4686,9.1745]];
+  var garden=[[45.4748,9.1998],[45.4738,9.2042],[45.4709,9.2036],[45.4706,9.1986]];
+  var roads=[[[45.4641,9.1919],[45.4700,9.1890],[45.4800,9.1880],[45.4900,9.1890],[45.4975,9.1900]],
+             [[45.4641,9.1919],[45.4660,9.1990],[45.4745,9.2052],[45.4830,9.2150],[45.4870,9.2220],[45.4900,9.2330]],
+             [[45.4641,9.1919],[45.4580,9.1960],[45.4522,9.2010],[45.4440,9.2060],[45.4380,9.2090]],
+             [[45.4641,9.1919],[45.4630,9.1830],[45.4600,9.1700],[45.4570,9.1550]],
+             [[45.4760,9.1733],[45.4830,9.1640],[45.4900,9.1550]]];
+  var h='<rect width="640" height="640" class="m-blk" opacity=".55"/>';
+  h+='<path class="m-park" d="'+sm(park,1)+'"/><path class="m-park" d="'+sm(garden,1)+'"/>';
+  roads.forEach(function(r){h+='<path class="m-road" d="'+sm(r,0)+'"/>'});
+  h+='<path class="m-wall" d="'+sm(walls,1)+'"/><path class="m-wall2" d="'+sm(walls,1)+'"/>';
+  h+='<path class="m-water" style="stroke-width:3.5;opacity:.8" d="'+sm(navigli,1)+'"/>';
+  h+='<path class="m-water" d="'+sm([[45.4525,9.1772],[45.4498,9.1715],[45.4470,9.1650],[45.4445,9.1590],[45.4420,9.1520]],0)+'"/>';
+  h+='<path class="m-water" d="'+sm([[45.4520,9.1792],[45.4470,9.1783],[45.4410,9.1770],[45.4360,9.1765]],0)+'"/>';
+  var dq=mp(45.4528,9.1782);h+='<ellipse class="m-basin" cx="'+dq[0].toFixed(1)+'" cy="'+dq[1].toFixed(1)+'" rx="16" ry="7" transform="rotate(-18 '+dq[0].toFixed(1)+' '+dq[1].toFixed(1)+')"/>';
+  var d=mp(45.4641,9.1919);h+='<rect class="m-duomo" x="'+(d[0]-5).toFixed(1)+'" y="'+(d[1]-5).toFixed(1)+'" width="10" height="10" transform="rotate(45 '+d[0].toFixed(1)+' '+d[1].toFixed(1)+')"/>';
+  [["Duomo",45.4628,9.1965,"m-land"],["Castello",45.4688,9.1800,"m-land"],["Centrale",45.4862,9.2045,"m-land"],["Darsena",45.4500,9.1795,"m-land"],
+   ["Brera",45.4745,9.1895,"m-area"],["Isola",45.4895,9.1880,"m-area"],["Navigli",45.4440,9.1680,"m-area"],["Tortona",45.4545,9.1605,"m-area"],["Porta Venezia",45.4775,9.2150,"m-area"],
+   ["Porta Romana",45.4480,9.1985,"m-area"],["Città Studi",45.4760,9.2290,"m-area"],["Sarpi",45.4825,9.1745,"m-area"],["Sempione",45.4775,9.1655,"m-area"],["Porta Nuova",45.4815,9.1985,"m-area"]
+  ].forEach(function(l){var q=mp(l[1],l[2]);h+='<text class="'+l[3]+'" x="'+q[0].toFixed(1)+'" y="'+q[1].toFixed(1)+'">'+l[0]+'</text>'});
+  document.getElementById("base").innerHTML=h;
+}
 function renderMap(){
   chips("mchips",["All","G","M"],mf,"f",function(x){return t("m_"+x)});
-  var vis=function(v){return mf==="All"||v[4]===mf};
+  var vis=function(v){return mf==="All"||v[4]===mf};var sw=document.getElementById("mapsvg").clientWidth||640,pk=sw&&sw<560?Math.min(1.7,(560/sw)).toFixed(2):1;
   document.getElementById("pins").innerHTML=V.map(function(v,i){
-    if(!vis(v))return "";var x=(v[3]-9.15)*6000+30,y=(45.53-v[2])*8550+20,on=i===sel;
-    return '<g class="pin '+v[4]+(on?" on":"")+(PARTNERS.indexOf(v[0])>-1?" P":"")+'" data-g="'+i+'" tabindex="0" role="button" aria-label="'+esc(v[0])+'" transform="translate('+x.toFixed(1)+','+y.toFixed(1)+')">'+(PARTNERS.indexOf(v[0])>-1?'<circle r="18" fill="var(--accent)" opacity=".28"/>':"")+'<circle class="sh" r="10"/><text y="3.5">'+(i+1)+'</text>'+(on?'<text class="name'+(x>400?" end":"")+'" x="'+(x>400?-16:16)+'" y="4">'+esc(v[0])+'</text>':"")+'</g>'}).join("");
+    if(!vis(v))return "";var q=mp(v[2],v[3]),x=q[0],y=q[1],off=y<20,on=i===sel,P=PARTNERS.indexOf(v[0])>-1;if(off)y=30;
+    var lab=on?'<text class="name'+(x>420?" end":"")+'" x="'+(x>420?-19:19)+'" y="4.5">'+esc(v[0])+'</text>':"";
+    return '<g class="pin '+v[4]+(on?" on":"")+(P?" P":"")+'" data-g="'+i+'" tabindex="0" role="button" aria-label="'+esc(v[0])+'" transform="translate('+x.toFixed(1)+','+y.toFixed(1)+') scale('+pk+')">'+(P?'<circle r="21" fill="var(--accent)" opacity=".25"/>':"")+'<circle class="sh" r="12.5"/><text class="n" y="3.8">'+(i+1)+'</text>'+(off?'<text class="m-off" x="20" y="4" style="text-anchor:start">↑ '+esc(v[5])+' · 4 km</text>':"")+lab+'</g>'}).join("");
   var h="",lastK="";
   V.forEach(function(v,i){if(!vis(v))return;if(v[4]!==lastK){h+='<h4>'+t("m_"+v[4])+'</h4>';lastK=v[4]}
-    h+='<button data-g="'+i+'" aria-pressed="'+(i===sel)+'"><span class="num">'+(i+1)+'</span><span>'+esc(v[0])+'</span>'+(PARTNERS.indexOf(v[0])>-1?'<span class="badge">'+t("partner_badge")+'</span>':"")+'</button>'});
+    h+='<button data-g="'+i+'" aria-pressed="'+(i===sel)+'"><span class="num">'+(i+1)+'</span><span>'+esc(v[0])+'<span class="ar">'+esc(v[5])+'</span></span>'+(PARTNERS.indexOf(v[0])>-1?'<span class="badge">'+t("partner_badge")+'</span>':"")+'</button>'});
   document.getElementById("gl").innerHTML=h;
   var v=V[sel];
-  document.getElementById("info").innerHTML=v?'<h3>'+esc(v[0])+'</h3><p>'+esc(v[1])+'</p><a href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(v[0]+", "+v[1])+'" target="_blank" rel="noopener">'+t("directions")+'</a>':'<h3>'+t("sel_h")+'</h3><p>'+t("sel_p")+'</p>';
+  document.getElementById("info").innerHTML=v?'<h3>'+esc(v[0])+'</h3><p>'+esc(v[5])+' · '+esc(v[1])+'</p><a href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(v[0]+", "+v[1])+'" target="_blank" rel="noopener">'+t("directions")+'</a>':'<h3>'+t("sel_h")+'</h3><p>'+t("sel_p")+'</p>';
 }
 function show(k){
   TABS.forEach(function(x){var on=x===k;document.getElementById("p-"+x).hidden=!on;document.getElementById("t-"+x).setAttribute("aria-selected",on)});
-  if(location.hash!=="#"+k)history.replaceState(null,"","#"+k);
+  if(location.hash!=="#"+k)history.replaceState(null,"","#"+k);if(k==="map")renderMap();
 }
 document.addEventListener("click",function(ev){
   var b=ev.target.closest("button,.pin");if(!b)return;var d=b.dataset;
@@ -394,7 +410,9 @@ document.getElementById("cadd").addEventListener("click",function(){
 });
 var h0=location.hash.slice(1);show(TABS.indexOf(h0)>-1?h0:"events");
 window.addEventListener("hashchange",function(){var x=location.hash.slice(1);if(TABS.indexOf(x)>-1)show(x)});
+drawBase();
 render();
+var rzt;window.addEventListener("resize",function(){clearTimeout(rzt);rzt=setTimeout(renderMap,150)});
 </script>
 </body>
 </html>
