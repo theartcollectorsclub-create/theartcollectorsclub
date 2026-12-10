@@ -46,6 +46,10 @@ h1{font:300 clamp(72px,12vw,168px)/.92 var(--serif);letter-spacing:-.01em;margin
 .card{border-top:1px solid var(--line);padding-top:22px}
 .card .when{font:400 12px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
 .card h3{font:300 32px/1.1 var(--serif);margin:12px 0 10px}
+.card h3 a.evl{text-decoration:none}
+.card h3 a.evl:hover{color:var(--accent)}
+.card .more{display:inline-block;margin-top:12px;font:400 11px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent);padding-bottom:2px}
+.card .more:hover{color:var(--ink)}
 .card .sub{font:italic 300 21px/1.3 var(--serif);margin:-4px 0 10px}
 .card .where{color:var(--mute);font-size:15px}
 .card .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:20px}
@@ -78,6 +82,8 @@ input{width:100%;padding:10px 0;font:300 17px var(--sans);background:transparent
 .pin.M .sh{fill:var(--paper);stroke:var(--accent);stroke-width:2.5}
 .pin .n{font:500 10.5px var(--sans);fill:var(--paper);text-anchor:middle;pointer-events:none}
 .pin.M .n{fill:var(--accent)}
+.pin.A .sh{fill:var(--paper);stroke:var(--ink);stroke-width:2}
+.pin.A .n{fill:var(--ink)}
 .pin:hover .sh{fill:var(--accent);stroke:var(--paper)}
 .pin:hover .n{fill:var(--on-accent)}
 .pin.on .sh{fill:var(--accent);stroke:var(--paper)}
@@ -98,7 +104,7 @@ input{width:100%;padding:10px 0;font:300 17px var(--sans);background:transparent
 .about h2{font:300 clamp(52px,7vw,104px)/.95 var(--serif);margin:0 0 40px}
 .about p{margin:0 0 24px;font-size:19px;line-height:1.75;max-width:58ch}
 .about .pic{aspect-ratio:3/4}
-.sig{margin-top:34px;font:italic 300 38px var(--serif);color:var(--accent)}
+.sig{margin-top:28px;font:italic 300 24px var(--serif);color:var(--accent)}
 .pitch{background:var(--soft);padding:112px 0}
 .pitch .top{display:grid;grid-template-columns:1fr 1fr;gap:88px;align-items:center;margin-bottom:96px}
 .pitch .top .pic{aspect-ratio:4/3}
@@ -212,11 +218,11 @@ h1:"Milan",lede:"Openings, exhibitions and talks across the city, in one free gu
 all:"All events",c_Opening:"Opening",c_Exhibition:"Exhibition",c_Talk:"Talk",c_Auction:"Auction",c_Personal:"Personal",
 p_Opening:"Openings",p_Exhibition:"Exhibitions",p_Talk:"Talks",p_Auction:"Auctions",
 save:"Save",saved:"Saved",remove:"Remove",
-note_events:"Listings from our Instagram, @art_collectorsclub. Dates and hours can change, so check with the venue before you go.",until:"Until",from:"From",sec_G:"Gallery exhibitions",sec_G_p:"Shows at Milan’s galleries. They change often, so catch them while they’re on.",sec_M:"Museums and institutions",sec_M_p:"The major exhibitions, open for months.",sec_A:"Auction houses",sec_A_p:"Previews and sales, often open to the public.",
+note_events:"Listings from our Instagram, @art_collectorsclub. Dates and hours can change, so check with the venue before you go.",until:"Until",more:"More info",m_A:"Auction houses",from:"From",sec_G:"Gallery exhibitions",sec_G_p:"Shows at Milan’s galleries. They change often, so catch them while they’re on.",sec_M:"Museums and institutions",sec_M_p:"The major exhibitions, open for months.",sec_A:"Auction houses",sec_A_p:"Previews and sales, often open to the public.",
 m_All:"All venues",partner_note:"Galleries and museums that sign up are highlighted on the map, so they stand out.",partner_badge:"Featured partner",m_G:"Galleries",m_M:"Museums and institutions",
 sel_h:"Select a venue",sel_p:"Choose a pin or a name from the list to see its address.",directions:"Get directions",
 note_map:"Illustrated map of central Milan. Positions are approximate: use the directions link for the exact location.",
-map_aria:"Map of central Milan showing 10 galleries and 5 museums",
+map_aria:"Map of central Milan showing 10 galleries, 5 museums and 5 auction houses",
 empty_cal:"Your calendar is empty. Save events from the Events tab, or add your own below.",
 add_label:"Add your own entry",add_ph:"Dinner after the opening",date:"Date",time:"Time",add:"Add",yours:"Your entry",nothing:"Nothing here yet.",
 about_h:"Who we are",
@@ -239,11 +245,11 @@ h1:"Milano",lede:"Inaugurazioni, mostre e incontri d’arte in città, tutti rac
 all:"Tutti",c_Opening:"Inaugurazione",c_Exhibition:"Mostra",c_Talk:"Incontro",c_Auction:"Asta",c_Personal:"Impegno personale",
 p_Opening:"Inaugurazioni",p_Exhibition:"Mostre",p_Talk:"Incontri",p_Auction:"Aste",
 save:"Salva",saved:"Salvato",remove:"Togli",
-note_events:"Gli eventi arrivano dal nostro Instagram, @art_collectorsclub. Date e orari possono cambiare: meglio controllare con la sede prima di andare.",until:"Fino al",from:"Dal",sec_G:"Mostre in galleria",sec_G_p:"Le mostre nelle gallerie milanesi: cambiano spesso, meglio non lasciarsele scappare.",sec_M:"Musei e istituzioni",sec_M_p:"Le grandi mostre, aperte per mesi.",sec_A:"Case d’asta",sec_A_p:"Esposizioni e aste, spesso aperte al pubblico.",
+note_events:"Gli eventi arrivano dal nostro Instagram, @art_collectorsclub. Date e orari possono cambiare: meglio controllare con la sede prima di andare.",until:"Fino al",more:"Scopri di più",m_A:"Case d’asta",from:"Dal",sec_G:"Mostre in galleria",sec_G_p:"Le mostre nelle gallerie milanesi: cambiano spesso, meglio non lasciarsele scappare.",sec_M:"Musei e istituzioni",sec_M_p:"Le grandi mostre, aperte per mesi.",sec_A:"Case d’asta",sec_A_p:"Esposizioni e aste, spesso aperte al pubblico.",
 m_All:"Tutti",partner_note:"Gallerie e musei partner sono messi in evidenza sulla mappa.",partner_badge:"Partner",m_G:"Gallerie",m_M:"Musei e fondazioni",
 sel_h:"Scegli un luogo",sel_p:"Tocca un punto sulla mappa o un nome nell’elenco per vedere l’indirizzo.",directions:"Come arrivare",
 note_map:"Mappa illustrata del centro di Milano. Le posizioni sono indicative: per l’indirizzo esatto usa «Come arrivare».",
-map_aria:"Mappa del centro di Milano con 10 gallerie e 5 musei",
+map_aria:"Mappa del centro di Milano con 10 gallerie, 5 musei e 5 case d’asta",
 empty_cal:"La tua agenda è ancora vuota. Salva gli eventi che ti interessano oppure aggiungi qui sotto un tuo impegno.",
 add_label:"Aggiungi un impegno",add_ph:"Cena dopo l’inaugurazione",date:"Data",time:"Ora",add:"Aggiungi",yours:"Impegno personale",nothing:"Per ora non c’è niente.",
 about_h:"Chi siamo",
@@ -269,32 +275,33 @@ var POS={hero:"50% 45%",about:"50% 40%",pitch:"50% 35%"};
    Fields: id, n: title, s: subtitle/artist (optional), v: venue, a: area or address,
    c: "Opening"|"Exhibition"|"Talk"|"Auction", d: start "YYYY-MM-DD" (optional), e: end "YYYY-MM-DD" (optional),
    t: time "HH:MM" or "18:00–20:00" (optional), h: opening hours text (optional),
+   u: link to the event on the venue’s own website,
    k: section, "G" gallery, "M" museum or institution, "A" auction house.
    Events whose end date (or, without one, start date) has passed are hidden automatically. */
 var EV=[
-{id:201,k:"G",n:"McArthur Binion",s:"Circles and Squares",v:"Massimo De Carlo",a:"Viale Lombardia 17",c:"Exhibition",d:"2026-11-24",e:"2027-01-16"},
-{id:202,k:"G",n:"Gianni Colombo",s:"Vocale con accento",v:"Giò Marconi",a:"Via Tadino 15",c:"Exhibition",d:"2026-11-06",e:"2027-02-27"},
-{id:203,k:"G",n:"Nathalie Djurberg & Hans Berg",s:"Song of the Sirens",v:"Giò Marconi",a:"Via Tadino 15",c:"Exhibition",d:"2026-10-01",e:"2026-12-19",h:{en:"Tue–Sat, 11:00–18:00",it:"Mar–sab, 11–18"}},
-{id:204,k:"G",n:"Ettore Spalletti",v:"Lia Rumma",a:"Via Stilicone 19",c:"Exhibition",d:"2026-11-05"},
-{id:205,k:"G",n:"Scarlett Rouge",s:"The Egg",v:"10 Corso Como",a:"Corso Como 10",c:"Exhibition",d:"2026-12-02",e:"2027-01-17",h:{en:"Daily, 10:30–19:30 · free entry",it:"Tutti i giorni, 10:30–19:30 · ingresso libero"}},
-{id:206,k:"M",n:"Oriana Fallaci",s:"Solo io posso raccontare la mia storia",v:"Palazzo Reale",a:"Piazza del Duomo 12",c:"Exhibition",d:"2026-12-04",e:"2027-02-28"},
-{id:207,k:"M",n:"Francis Picabia",s:"Aprire le porte della notte",v:"Palazzo Reale",a:"Piazza del Duomo 12",c:"Exhibition",d:"2026-10-09",e:"2027-01-24"},
-{id:208,k:"M",n:"Dalí e la moda",s:"Salvador Dalí",v:"Palazzo Reale",a:"Piazza del Duomo 12",c:"Exhibition",d:"2026-09-24",e:"2027-01-31"},
-{id:209,k:"M",n:"I Brueghel",s:"Le origini dei generi pittorici in Europa",v:"Palazzo Reale",a:"Piazza del Duomo 12",c:"Exhibition",d:"2026-09-29",e:"2027-01-31"},
-{id:210,k:"M",n:"Carla Cerati",s:"Plurale femminile",v:"Palazzo Reale",a:"Piazza del Duomo 12",c:"Exhibition",d:"2026-09-26",e:"2027-01-10"},
-{id:211,k:"M",n:"Luciano Fabro",s:"Abitare lo spazio",v:"Pirelli HangarBicocca",a:"Via Chiese 2",c:"Exhibition",d:"2026-10-08",e:"2027-02-21",h:{en:"Thu–Sun, 10:30–20:30 · closed 17, 18, 24, 25 Dec",it:"Gio–dom, 10:30–20:30 · chiuso 17, 18, 24, 25 dic"}},
-{id:212,k:"M",n:"Aki Sasamoto",s:"XYZ",v:"Pirelli HangarBicocca",a:"Via Chiese 2",c:"Exhibition",d:"2026-09-17",e:"2027-01-17",h:{en:"Thu–Sun, 10:30–20:30 · closed 17, 18, 24, 25 Dec",it:"Gio–dom, 10:30–20:30 · chiuso 17, 18, 24, 25 dic"}},
-{id:213,k:"M",n:"Mattia Preti",s:"La predica di San Giovanni Battista",v:"Palazzo Marino",a:"Piazza della Scala 2",c:"Exhibition",d:"2026-12-02",e:"2027-01-10",h:{en:"Daily · free entry and free guided tours",it:"Tutti i giorni · ingresso e visite guidate gratuiti"}},
-{id:214,k:"M",n:{en:"Evening opening",it:"Apertura serale"},s:"100 anni per Brera",v:"Pinacoteca di Brera",a:"Via Brera 28",c:"Opening",d:"2026-12-17"},
-{id:215,k:"A",n:{en:"Modern and Contemporary Art",it:"Arte moderna e contemporanea"},s:{en:"Auction",it:"Asta"},v:"Wannenes",a:"Via Amedei 8",c:"Auction",d:"2026-12-17",h:{en:"Public viewing 14–16 Dec at Palazzo Recalcati",it:"Esposizione 14–16 dic a Palazzo Recalcati"}},
-{id:101,k:"M",n:"Nel segno di Leonardo",s:"Allievi e seguaci a Milano",v:"Gallerie d’Italia",a:"Piazza della Scala",c:"Exhibition",d:"2026-11-27",e:"2027-04-04"},
-{id:102,k:"M",n:"Tutti Zitti",s:"Cyprien Gaillard",v:"Fondazione Prada – Osservatorio",a:"Galleria Vittorio Emanuele II",c:"Exhibition",d:"2026-12-03",e:"2027-10-04"},
-{id:103,k:"M",n:"Inge Morath",s:"Lo sguardo laterale",v:"Fabbrica del Vapore",a:"Via Procaccini",c:"Exhibition",d:"2026-12-05",e:"2027-02-28"},
-{id:104,k:"M",n:"Mimmo Rotella",s:"On the road",v:"Fabbrica del Vapore",a:"Via Procaccini",c:"Exhibition",d:"2026-12-19",e:"2027-03-28"},
-{id:105,k:"G",n:"Lucio Fontana",s:"Che splendida giornata…",v:"Tornabuoni Arte",a:"Via Fatebenefratelli 36",c:"Exhibition",d:"2026-11-10",e:"2027-01-23"},
-{id:106,k:"M",n:"Costantino Nivola",s:"Scolpire il vento",v:"Triennale Milano",a:"Parco Sempione",c:"Exhibition",e:"2027-02-14"},
-{id:107,k:"M",n:"Correspondences",s:"Soundwalk Collective & Patti Smith",v:"Triennale Milano",a:"Parco Sempione",c:"Exhibition",e:"2027-03-07"},
-{id:108,k:"M",n:"Marina Abramović",s:"She performs as her own avatar",v:"Palazzo Citterio",a:"Brera",c:"Exhibition",d:"2026-11-19"}
+{id:201,u:"https://massimodecarlo.com/exhibitions/circles-and-squares",k:"G",n:"McArthur Binion",s:"Circles and Squares",v:"Massimo De Carlo",a:"Viale Lombardia 17",c:"Exhibition",d:"2026-11-24",e:"2027-01-16"},
+{id:202,u:"https://www.giomarconi.com/en/exhibitions/current",k:"G",n:"Gianni Colombo",s:"Vocale con accento",v:"Giò Marconi",a:"Via Tadino 15",c:"Exhibition",d:"2026-11-06",e:"2027-02-27"},
+{id:203,u:"https://giomarconi.com/en/exhibition/song-of-the-sirens",k:"G",n:"Nathalie Djurberg & Hans Berg",s:"Song of the Sirens",v:"Giò Marconi",a:"Via Tadino 15",c:"Exhibition",d:"2026-10-01",e:"2026-12-19",h:{en:"Tue–Sat, 11:00–18:00",it:"Mar–sab, 11–18"}},
+{id:204,u:"https://www.liarumma.it/artisti/ettore-spalletti",k:"G",n:"Ettore Spalletti",v:"Lia Rumma",a:"Via Stilicone 19",c:"Exhibition",d:"2026-11-05"},
+{id:205,u:"https://10corsocomo.com/en-us/blogs/news/the-egg-by-scarlett-rouge",k:"G",n:"Scarlett Rouge",s:"The Egg",v:"10 Corso Como",a:"Corso Como 10",c:"Exhibition",d:"2026-12-02",e:"2027-01-17",h:{en:"Daily, 10:30–19:30 · free entry",it:"Tutti i giorni, 10:30–19:30 · ingresso libero"}},
+{id:206,u:"https://www.palazzorealemilano.it/-/solo-io-posso-raccontare-la-mia-storia-oriana-fallaci-1",k:"M",n:"Oriana Fallaci",s:"Solo io posso raccontare la mia storia",v:"Palazzo Reale",a:"Piazza del Duomo 12",c:"Exhibition",d:"2026-12-04",e:"2027-02-28"},
+{id:207,u:"https://www.palazzorealemilano.it/en/exhibitions/current-exibitions",k:"M",n:"Francis Picabia",s:"Aprire le porte della notte",v:"Palazzo Reale",a:"Piazza del Duomo 12",c:"Exhibition",d:"2026-10-09",e:"2027-01-24"},
+{id:208,u:"https://www.palazzorealemilano.it/en/-/dali-and-the-fashion",k:"M",n:"Dalí e la moda",s:"Salvador Dalí",v:"Palazzo Reale",a:"Piazza del Duomo 12",c:"Exhibition",d:"2026-09-24",e:"2027-01-31"},
+{id:209,u:"https://www.palazzorealemilano.it/en/exhibitions/current-exibitions",k:"M",n:"I Brueghel",s:"Le origini dei generi pittorici in Europa",v:"Palazzo Reale",a:"Piazza del Duomo 12",c:"Exhibition",d:"2026-09-29",e:"2027-01-31"},
+{id:210,u:"https://www.palazzorealemilano.it/en/-/carla-cerati.-plurale-femminile-fotografia-e-scrittura-1926-2026",k:"M",n:"Carla Cerati",s:"Plurale femminile",v:"Palazzo Reale",a:"Piazza del Duomo 12",c:"Exhibition",d:"2026-09-26",e:"2027-01-10"},
+{id:211,u:"https://pirellihangarbicocca.org/en/exhibition/luciano-fabro/",k:"M",n:"Luciano Fabro",s:"Abitare lo spazio",v:"Pirelli HangarBicocca",a:"Via Chiese 2",c:"Exhibition",d:"2026-10-08",e:"2027-02-21",h:{en:"Thu–Sun, 10:30–20:30 · closed 17, 18, 24, 25 Dec",it:"Gio–dom, 10:30–20:30 · chiuso 17, 18, 24, 25 dic"}},
+{id:212,u:"https://pirellihangarbicocca.org/en/exhibition/aki-sasamoto/",k:"M",n:"Aki Sasamoto",s:"XYZ",v:"Pirelli HangarBicocca",a:"Via Chiese 2",c:"Exhibition",d:"2026-09-17",e:"2027-01-17",h:{en:"Thu–Sun, 10:30–20:30 · closed 17, 18, 24, 25 Dec",it:"Gio–dom, 10:30–20:30 · chiuso 17, 18, 24, 25 dic"}},
+{id:213,u:"https://www.comune.milano.it/w/cultura.-a-palazzo-marino-apre-la-mostra-di-natale-mattia-preti.-la-predica-di-san-giovanni-battista-",k:"M",n:"Mattia Preti",s:"La predica di San Giovanni Battista",v:"Palazzo Marino",a:"Piazza della Scala 2",c:"Exhibition",d:"2026-12-02",e:"2027-01-10",h:{en:"Daily · free entry and free guided tours",it:"Tutti i giorni · ingresso e visite guidate gratuiti"}},
+{id:214,u:"https://pinacotecabrera.org/news/event/aperture-straordinarie-serali-alla-pinacoteca-di-brera-2/",k:"M",n:{en:"Evening opening",it:"Apertura serale"},s:"100 anni per Brera",v:"Pinacoteca di Brera",a:"Via Brera 28",c:"Opening",d:"2026-12-17"},
+{id:215,u:"https://wannenesgroup.com/auctions/arte-moderna-e-contemporanea-17-dicembre-2026/",k:"A",n:{en:"Modern and Contemporary Art",it:"Arte moderna e contemporanea"},s:{en:"Auction",it:"Asta"},v:"Wannenes",a:"Via Amedei 8",c:"Auction",d:"2026-12-17",h:{en:"Public viewing 14–16 Dec at Palazzo Recalcati",it:"Esposizione 14–16 dic a Palazzo Recalcati"}},
+{id:101,u:"https://gallerieditalia.com/en/milan/exhibitions-and-initiatives/exhibitions/2026/11/27/exhibition-nel-segno-di-leonardo-allievi-e-seguaci-a-milano/",k:"M",n:"Nel segno di Leonardo",s:"Allievi e seguaci a Milano",v:"Gallerie d’Italia",a:"Piazza della Scala",c:"Exhibition",d:"2026-11-27",e:"2027-04-04"},
+{id:102,u:"https://www.fondazioneprada.org/project/cyprien-gaillard/?lang=en",k:"M",n:"Tutti Zitti",s:"Cyprien Gaillard",v:"Fondazione Prada – Osservatorio",a:"Galleria Vittorio Emanuele II",c:"Exhibition",d:"2026-12-03",e:"2027-10-04"},
+{id:103,u:"https://www.fabbricadelvapore.org/-/inge_morath_lo_sguardo_laterale/",k:"M",n:"Inge Morath",s:"Lo sguardo laterale",v:"Fabbrica del Vapore",a:"Via Procaccini",c:"Exhibition",d:"2026-12-05",e:"2027-02-28"},
+{id:104,u:"https://www.fabbricadelvapore.org/",k:"M",n:"Mimmo Rotella",s:"On the road",v:"Fabbrica del Vapore",a:"Via Procaccini",c:"Exhibition",d:"2026-12-19",e:"2027-03-28"},
+{id:105,u:"https://www.tornabuoniart.com/en/exhibitions/lucio-fontana-che-splendida-giornata/",k:"G",n:"Lucio Fontana",s:"Che splendida giornata…",v:"Tornabuoni Arte",a:"Via Fatebenefratelli 36",c:"Exhibition",d:"2026-11-10",e:"2027-01-23"},
+{id:106,u:"https://triennale.org/en/events/costantino-nivola",k:"M",n:"Costantino Nivola",s:"Scolpire il vento",v:"Triennale Milano",a:"Parco Sempione",c:"Exhibition",d:"2026-11-11",e:"2027-02-14"},
+{id:107,u:"https://triennale.org/en/events/correspondences-soundwalk-patti-smith",k:"M",n:"Correspondences",s:"Soundwalk Collective & Patti Smith",v:"Triennale Milano",a:"Parco Sempione",c:"Exhibition",d:"2026-11-26",e:"2027-03-07"},
+{id:108,u:"https://palazzocitterio.org/en/news/mostra/mae-marina-abramovic-element/",k:"M",n:"Marina Abramović",s:"MAE – Marina Abramović Element",v:"Palazzo Citterio",a:"Brera",c:"Exhibition",d:"2026-11-19",e:"2027-02-17"}
 ];
 var V=[
 ["Massimo De Carlo","Viale Lombardia 17, 20131 Milano",45.4808,9.2250,"G","Città Studi"],
@@ -311,9 +318,14 @@ var V=[
 ["Pinacoteca di Brera","Via Brera 28, 20121 Milano",45.4719,9.1880,"M","Brera"],
 ["Museo del Novecento","Piazza Duomo 8, 20122 Milano",45.4634,9.1897,"M","Duomo"],
 ["Triennale Milano","Viale Emilio Alemagna 6, 20121 Milano",45.4722,9.1735,"M","Parco Sempione"],
-["Pirelli HangarBicocca","Via Chiese 2, 20126 Milano",45.5207,9.2180,"M","Bicocca"]
+["Pirelli HangarBicocca","Via Chiese 2, 20126 Milano",45.5207,9.2180,"M","Bicocca"],
+["Sotheby’s","Palazzo Serbelloni, Corso Venezia 16, 20121 Milano",45.4690,9.2003,"A","Porta Venezia"],
+["Christie’s","Palazzo Clerici, Via Clerici 5, 20121 Milano",45.4670,9.1880,"A","Scala"],
+["Il Ponte","Palazzo Crivelli, Via Pontaccio 12, 20121 Milano",45.4735,9.1826,"A","Brera"],
+["Cambi","Via San Marco 22, 20121 Milano",45.4760,9.1875,"A","Brera"],
+["Wannenes","Palazzo Recalcati, Via Amedei 8, 20123 Milano",45.4600,9.1840,"A","Sant’Ambrogio"]
 ];
-V.sort(function(a,b){if(a[4]!==b[4])return a[4]==="G"?-1:1;return a[0].localeCompare(b[0],"it",{sensitivity:"base"})});
+var RK={G:0,M:1,A:2};V.sort(function(a,b){if(a[4]!==b[4])return RK[a[4]]-RK[b[4]];return a[0].localeCompare(b[0],"it",{sensitivity:"base"})});
 var PARTNERS=[]; /* add a venue name here once it signs up, e.g. "Cardi Gallery" */
 var lang="en",cats=["All","Opening","Exhibition","Talk","Auction"],cur="All",mf="All",saved=[],mine=[],sel=-1,TABS=["events","map","calendar","about"];
 try{saved=JSON.parse(localStorage.getItem("acc_saved")||"[]");mine=JSON.parse(localStorage.getItem("acc_mine")||"[]");var sl=localStorage.getItem("acc_lang");if(sl==="it"||sl==="en")lang=sl}catch(e){}
@@ -335,7 +347,7 @@ function L(x){return typeof x==="string"?x:x[lang]}
 function name(e){return typeof e.n==="string"?esc(e.n):esc(e.n[lang])}
 function card(e,btn){
   var pic="";
-  return '<article class="card">'+pic+'<div class="when">'+when(e)+'</div><h3>'+name(e)+'</h3>'+(e.s?'<div class="sub">'+esc(L(e.s))+'</div>':'')+'<div class="where">'+esc(e.v)+', '+esc(e.a)+(e.h?'<br>'+esc(L(e.h)):'')+'</div><div class="row"><span class="tag">'+t("c_"+e.c)+'</span>'+btn+'</div></article>';
+  return '<article class="card">'+pic+'<div class="when">'+when(e)+'</div><h3>'+(e.u?'<a class="evl" href="'+esc(e.u)+'" target="_blank" rel="noopener">'+name(e)+'</a>':name(e))+'</h3>'+(e.s?'<div class="sub">'+esc(L(e.s))+'</div>':'')+'<div class="where">'+esc(e.v)+', '+esc(e.a)+(e.h?'<br>'+esc(L(e.h)):'')+'</div>'+(e.u?'<a class="more" href="'+esc(e.u)+'" target="_blank" rel="noopener">'+t("more")+' ↗</a>':'')+'<div class="row"><span class="tag">'+t("c_"+e.c)+'</span>'+btn+'</div></article>';
 }
 function sbtn(e){var s=saved.indexOf(e.id)>-1;return '<button class="save" data-s="'+e.id+'" aria-pressed="'+s+'">'+(s?t("saved"):t("save"))+'</button>'}
 function chips(id,arr,c,key,lab){document.getElementById(id).innerHTML=arr.map(function(x){return '<button class="chip" data-'+key+'="'+x+'" aria-pressed="'+(x===c)+'">'+lab(x)+'</button>'}).join("")}
@@ -395,12 +407,12 @@ function drawBase(){
   document.getElementById("base").innerHTML=h;
 }
 function renderMap(){
-  chips("mchips",["All","G","M"],mf,"f",function(x){return t("m_"+x)});
+  chips("mchips",["All","G","M","A"],mf,"f",function(x){return t("m_"+x)});
   var vis=function(v){return mf==="All"||v[4]===mf};var sw=document.getElementById("mapsvg").clientWidth||640,pk=sw&&sw<560?Math.min(1.7,(560/sw)).toFixed(2):1;
   document.getElementById("pins").innerHTML=V.map(function(v,i){
     if(!vis(v))return "";var q=mp(v[2],v[3]),x=q[0],y=q[1],off=y<20,on=i===sel,P=PARTNERS.indexOf(v[0])>-1;if(off)y=30;
     var lab=on?'<text class="name'+(x>420?" end":"")+'" x="'+(x>420?-19:19)+'" y="4.5">'+esc(v[0])+'</text>':"";
-    return '<g class="pin '+v[4]+(on?" on":"")+(P?" P":"")+'" data-g="'+i+'" tabindex="0" role="button" aria-label="'+esc(v[0])+'" transform="translate('+x.toFixed(1)+','+y.toFixed(1)+') scale('+pk+')">'+(P?'<circle r="21" fill="var(--accent)" opacity=".25"/>':"")+'<circle class="sh" r="12.5"/><text class="n" y="3.8">'+(i+1)+'</text>'+(off?'<text class="m-off" x="20" y="4" style="text-anchor:start">↑ '+esc(v[5])+' · 4 km</text>':"")+lab+'</g>'}).join("");
+    return '<g class="pin '+v[4]+(on?" on":"")+(P?" P":"")+'" data-g="'+i+'" tabindex="0" role="button" aria-label="'+esc(v[0])+'" transform="translate('+x.toFixed(1)+','+y.toFixed(1)+') scale('+pk+')">'+(P?'<circle r="21" fill="var(--accent)" opacity=".25"/>':"")+(v[4]==="A"?'<rect class="sh" x="-11" y="-11" width="22" height="22" rx="3"/>':'<circle class="sh" r="12.5"/>')+'<text class="n" y="3.8">'+(i+1)+'</text>'+(off?'<text class="m-off" x="20" y="4" style="text-anchor:start">↑ '+esc(v[5])+' · 4 km</text>':"")+lab+'</g>'}).join("");
   var h="",lastK="";
   V.forEach(function(v,i){if(!vis(v))return;if(v[4]!==lastK){h+='<h4>'+t("m_"+v[4])+'</h4>';lastK=v[4]}
     h+='<button data-g="'+i+'" aria-pressed="'+(i===sel)+'"><span class="num">'+(i+1)+'</span><span>'+esc(v[0])+'<span class="ar">'+esc(v[5])+'</span></span>'+(PARTNERS.indexOf(v[0])>-1?'<span class="badge">'+t("partner_badge")+'</span>':"")+'</button>'});
