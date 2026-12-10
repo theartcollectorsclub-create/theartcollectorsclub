@@ -39,6 +39,10 @@ h1{font:300 clamp(72px,12vw,168px)/.92 var(--serif);letter-spacing:-.01em;margin
 .chip{background:none;border:0;border-bottom:1px solid transparent;padding:4px 0;font:400 12px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mute);cursor:pointer}
 .chip[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--accent)}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:64px 44px}
+.evsec+.evsec{margin-top:96px}
+.evhead{display:flex;align-items:baseline;justify-content:space-between;gap:12px 32px;flex-wrap:wrap;border-bottom:1px solid var(--ink);padding-bottom:14px;margin-bottom:40px}
+.evhead h2{font:300 clamp(34px,4.4vw,52px)/1.05 var(--serif);margin:0}
+.evhead p{margin:0;color:var(--mute);font-size:15px;max-width:44ch}
 .card{border-top:1px solid var(--line);padding-top:22px}
 .card .when{font:400 12px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
 .card h3{font:300 32px/1.1 var(--serif);margin:12px 0 10px}
@@ -136,7 +140,7 @@ footer a{color:var(--ink)}
 
 <section class="panel" id="p-events" role="tabpanel" aria-labelledby="t-events">
   <div class="chips" id="chips"></div>
-  <div class="cards" id="evlist"></div>
+  <div id="evlist"></div>
   <p class="note" data-i="note_events"></p>
 </section>
 
@@ -208,7 +212,7 @@ h1:"Milan",lede:"Openings, exhibitions and talks across the city, in one free gu
 all:"All events",c_Opening:"Opening",c_Exhibition:"Exhibition",c_Talk:"Talk",c_Personal:"Personal",
 p_Opening:"Openings",p_Exhibition:"Exhibitions",p_Talk:"Talks",
 save:"Save",saved:"Saved",remove:"Remove",
-note_events:"Listings from our Instagram, @art_collectorsclub. Dates and hours can change, so check with the venue before you go.",until:"Until",from:"From",
+note_events:"Listings from our Instagram, @art_collectorsclub. Dates and hours can change, so check with the venue before you go.",until:"Until",from:"From",sec_G:"Gallery exhibitions",sec_G_p:"Shows at Milan’s galleries. They change often, so catch them while they’re on.",sec_M:"Museums and institutions",sec_M_p:"The major exhibitions, open for months.",sec_A:"Auction houses",sec_A_p:"Previews and sales, often open to the public.",
 m_All:"All venues",partner_note:"Galleries and museums that sign up are highlighted on the map, so they stand out.",partner_badge:"Featured partner",m_G:"Galleries",m_M:"Museums and institutions",
 sel_h:"Select a venue",sel_p:"Choose a pin or a name from the list to see its address.",directions:"Get directions",
 note_map:"Illustrated map of central Milan. Positions are approximate: use the directions link for the exact location.",
@@ -235,7 +239,7 @@ h1:"Milano",lede:"Inaugurazioni, mostre e incontri d’arte in città, tutti rac
 all:"Tutti",c_Opening:"Inaugurazione",c_Exhibition:"Mostra",c_Talk:"Incontro",c_Personal:"Impegno personale",
 p_Opening:"Inaugurazioni",p_Exhibition:"Mostre",p_Talk:"Incontri",
 save:"Salva",saved:"Salvato",remove:"Togli",
-note_events:"Gli eventi arrivano dal nostro Instagram, @art_collectorsclub. Date e orari possono cambiare: meglio controllare con la sede prima di andare.",until:"Fino al",from:"Dal",
+note_events:"Gli eventi arrivano dal nostro Instagram, @art_collectorsclub. Date e orari possono cambiare: meglio controllare con la sede prima di andare.",until:"Fino al",from:"Dal",sec_G:"Mostre in galleria",sec_G_p:"Le mostre nelle gallerie milanesi: cambiano spesso, meglio non lasciarsele scappare.",sec_M:"Musei e istituzioni",sec_M_p:"Le grandi mostre, aperte per mesi.",sec_A:"Case d’asta",sec_A_p:"Esposizioni e aste, spesso aperte al pubblico.",
 m_All:"Tutti",partner_note:"Gallerie e musei partner sono messi in evidenza sulla mappa.",partner_badge:"Partner",m_G:"Gallerie",m_M:"Musei e fondazioni",
 sel_h:"Scegli un luogo",sel_p:"Tocca un punto sulla mappa o un nome nell’elenco per vedere l’indirizzo.",directions:"Come arrivare",
 note_map:"Mappa illustrata del centro di Milano. Le posizioni sono indicative: per l’indirizzo esatto usa «Come arrivare».",
@@ -264,17 +268,18 @@ var POS={hero:"50% 45%",about:"50% 40%",pitch:"50% 35%"};
 /* Events, taken from the club's Instagram posts.
    Fields: id, n: title, s: subtitle/artist (optional), v: venue, a: area or address,
    c: "Opening"|"Exhibition"|"Talk", d: start "YYYY-MM-DD" (optional), e: end "YYYY-MM-DD" (optional),
-   t: time "HH:MM" or "18:00–20:00" (optional), h: opening hours text (optional).
+   t: time "HH:MM" or "18:00–20:00" (optional), h: opening hours text (optional),
+   k: section, "G" gallery, "M" museum or institution, "A" auction house.
    Events whose end date (or, without one, start date) has passed are hidden automatically. */
 var EV=[
-{id:101,n:"Nel segno di Leonardo",s:"Allievi e seguaci a Milano",v:"Gallerie d’Italia",a:"Piazza della Scala",c:"Exhibition",d:"2026-11-27",e:"2027-04-04"},
-{id:102,n:"Tutti Zitti",s:"Cyprien Gaillard",v:"Fondazione Prada – Osservatorio",a:"Galleria Vittorio Emanuele II",c:"Exhibition",d:"2026-12-03",e:"2027-10-04"},
-{id:103,n:"Inge Morath",s:"Lo sguardo laterale",v:"Fabbrica del Vapore",a:"Via Procaccini",c:"Exhibition",d:"2026-12-05",e:"2027-02-28"},
-{id:104,n:"Mimmo Rotella",s:"On the road",v:"Fabbrica del Vapore",a:"Via Procaccini",c:"Exhibition",d:"2026-12-19",e:"2027-03-28"},
-{id:105,n:"Lucio Fontana",s:"Che splendida giornata…",v:"Tornabuoniart",a:"Milano",c:"Exhibition",d:"2026-11-10",e:"2027-01-23"},
-{id:106,n:"Costantino Nivola",s:"Scolpire il vento",v:"Triennale Milano",a:"Parco Sempione",c:"Exhibition",e:"2027-02-14"},
-{id:107,n:"Correspondences",s:"Soundwalk Collective & Patti Smith",v:"Triennale Milano",a:"Parco Sempione",c:"Exhibition",e:"2027-03-07"},
-{id:108,n:"Marina Abramović",s:"She performs as her own avatar",v:"Palazzo Citterio",a:"Brera",c:"Exhibition",d:"2026-11-19"}
+{id:101,k:"M",n:"Nel segno di Leonardo",s:"Allievi e seguaci a Milano",v:"Gallerie d’Italia",a:"Piazza della Scala",c:"Exhibition",d:"2026-11-27",e:"2027-04-04"},
+{id:102,k:"M",n:"Tutti Zitti",s:"Cyprien Gaillard",v:"Fondazione Prada – Osservatorio",a:"Galleria Vittorio Emanuele II",c:"Exhibition",d:"2026-12-03",e:"2027-10-04"},
+{id:103,k:"M",n:"Inge Morath",s:"Lo sguardo laterale",v:"Fabbrica del Vapore",a:"Via Procaccini",c:"Exhibition",d:"2026-12-05",e:"2027-02-28"},
+{id:104,k:"M",n:"Mimmo Rotella",s:"On the road",v:"Fabbrica del Vapore",a:"Via Procaccini",c:"Exhibition",d:"2026-12-19",e:"2027-03-28"},
+{id:105,k:"G",n:"Lucio Fontana",s:"Che splendida giornata…",v:"Tornabuoni Arte",a:"Via Fatebenefratelli 36",c:"Exhibition",d:"2026-11-10",e:"2027-01-23"},
+{id:106,k:"M",n:"Costantino Nivola",s:"Scolpire il vento",v:"Triennale Milano",a:"Parco Sempione",c:"Exhibition",e:"2027-02-14"},
+{id:107,k:"M",n:"Correspondences",s:"Soundwalk Collective & Patti Smith",v:"Triennale Milano",a:"Parco Sempione",c:"Exhibition",e:"2027-03-07"},
+{id:108,k:"M",n:"Marina Abramović",s:"She performs as her own avatar",v:"Palazzo Citterio",a:"Brera",c:"Exhibition",d:"2026-11-19"}
 ];
 var V=[
 ["Massimo De Carlo","Viale Lombardia 17, 20131 Milano",45.4808,9.2250,"G","Città Studi"],
@@ -330,7 +335,10 @@ function render(){
   statics();
   chips("chips",cats,cur,"c",function(c){return c==="All"?t("all"):t("p_"+c)});
   var list=EV.filter(function(e){return live(e)&&(cur==="All"||e.c===cur)}).sort(function(a,b){return (a.e||"9999")<(b.e||"9999")?-1:1});
-  document.getElementById("evlist").innerHTML=list.length?list.map(function(e){return card(e,sbtn(e))}).join(""):'<div class="empty">'+t("nothing")+'</div>';
+  var secs=[["G","sec_G","sec_G_p"],["M","sec_M","sec_M_p"],["A","sec_A","sec_A_p"]].map(function(x){
+    var l=list.filter(function(e){return (e.k||"G")===x[0]});if(!l.length)return "";
+    return '<section class="evsec"><div class="evhead"><h2>'+t(x[1])+'</h2><p>'+t(x[2])+'</p></div><div class="cards">'+l.map(function(e){return card(e,sbtn(e))}).join("")+'</div></section>'}).join("");
+  document.getElementById("evlist").innerHTML=secs||'<div class="empty">'+t("nothing")+'</div>';
   var all=EV.filter(function(e){return saved.indexOf(e.id)>-1}).concat(mine.map(function(m,i){return {id:900+i,d:m.d,t:m.t,n:m.n,v:t("yours"),a:t("city"),c:"Personal",mi:i}}));
   all.sort(function(a,b){return sk(a)<sk(b)?-1:1});
   var m=document.getElementById("mine");
