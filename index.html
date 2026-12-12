@@ -109,13 +109,13 @@ input{width:100%;padding:10px 0;font:300 17px var(--sans);background:transparent
 .pitch .top{display:grid;grid-template-columns:1fr 1fr;gap:88px;align-items:center;margin-bottom:96px}
 .pitch .top .pic{aspect-ratio:4/3}
 .pitch h2{font:300 clamp(40px,5.4vw,76px)/1.02 var(--serif);margin:0 0 28px}
-.pitch .lead{color:var(--mute);max-width:44ch;margin:0 0 40px;font-size:18px}
+.pitch .lead{color:var(--mute);max-width:44ch;margin:0 0 16px;font-size:18px}.pitch .lead.why{margin-bottom:40px}
 .benefits{display:grid;grid-template-columns:repeat(4,1fr);gap:0 40px}
 .benefit{border-top:1px solid var(--line);padding:24px 0 8px}
 .benefit h3{font:400 27px/1.15 var(--serif);margin:0 0 12px}
 .benefit p{margin:0;color:var(--mute);font-size:16px}
 .nophoto{grid-template-columns:1fr!important}
-footer{padding:48px 0 64px;display:grid;grid-template-columns:1.4fr 1fr;gap:40px;color:var(--mute);font-size:14px}
+footer{padding:48px 0 64px;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;color:var(--mute);font-size:14px}
 footer b{display:block;color:var(--ink);font:400 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;margin-bottom:10px}
 footer a{color:var(--ink)}
 @media (max-width:960px){header{grid-template-columns:1fr;justify-items:center}.logo,.langs,.tabs{grid-column:1;grid-row:auto;justify-self:center}.logo{order:1}.tabs{order:2;gap:28px}.langs{order:3}.cards{grid-template-columns:repeat(2,1fr)}.benefits{grid-template-columns:1fr 1fr;gap:20px 40px}}
@@ -193,6 +193,7 @@ footer a{color:var(--ink)}
     <div>
       <h2 data-i="pitch_h"></h2>
       <p class="lead" data-i="pitch_lead"></p>
+      <p class="lead why" data-i="pitch_why"></p>
       <a class="btn" id="signup" href="mailto:theartcollectorsclub@gmail.com" data-i="signup"></a>
     </div>
     <div class="pic" id="pitchimg" aria-hidden="true"></div>
@@ -208,7 +209,7 @@ footer a{color:var(--ink)}
 <div class="wrap"><footer>
   <div><b>The Art Collectors Club</b><span data-i="foot_about"></span></div>
   <div><b data-i="contact"></b><a href="mailto:theartcollectorsclub@gmail.com">theartcollectorsclub@gmail.com</a></div>
-  
+  <div><b>Instagram</b><a href="https://www.instagram.com/art_collectorsclub/" target="_blank" rel="noopener">@art_collectorsclub</a></div>
 </footer></div>
 
 <script>
@@ -231,7 +232,7 @@ about_2:"Over the years, I realised that discovering what is happening in the ar
 about_3:"This website and app were created to bring those opportunities together in one place. My goal is to make it easier to discover exhibitions, openings, talks, fairs and other art-related events, helping art enthusiasts, collectors, professionals and the simply curious stay connected to the art world without having to search through dozens of different sources every day.",
 about_4:"Join us to discover beautiful events across Milan. And if you are a gallery, museum or institution, sign up to have your events featured.",
 pitch_h:"Why galleries, museums and institutions sign up",
-pitch_lead:"The Art Collectors Club is a free guide for people who actively look for what is on in Milan. When you list your events with us, you reach them directly.",
+pitch_lead:"The Art Collectors Club is a free guide for people who actively look for what is on in Milan. When you list your events with us, you reach them directly.",pitch_why:"Today openings, exhibitions and talks are announced through newsletters, mailing lists, Instagram stories and WhatsApp groups, and much of it simply gets lost. These scattered channels no longer work well for anyone. What Milan needs is one place where everything on offer is gathered and easy to find.",
 b1_h:"Be found in one place",b1_p:"Collectors, curators and art lovers no longer have to piece together mailing lists, Instagram and WhatsApp groups. Your events sit in the single calendar they check.",
 b2_h:"Reach people ready to attend",b2_p:"Our audience joins to discover openings, exhibitions and talks. They save events, follow venues and get a reminder before each opening.",
 b3_h:"Stand out on the Milan map",b3_p:"Partner venues are highlighted on the map, so visitors can plan a route between openings and discover your space on an evening out.",
@@ -245,7 +246,7 @@ h1:"Milano",lede:"Inaugurazioni, mostre e incontri d’arte in città, tutti rac
 all:"Tutti",c_Opening:"Inaugurazione",c_Exhibition:"Mostra",c_Talk:"Incontro",c_Auction:"Asta",c_Personal:"Impegno personale",
 p_Opening:"Inaugurazioni",p_Exhibition:"Mostre",p_Talk:"Incontri",p_Auction:"Aste",
 save:"Salva",saved:"Salvato",remove:"Togli",
-note_events:"Gli eventi arrivano dal nostro Instagram, @art_collectorsclub. Date e orari possono cambiare: meglio controllare con la sede prima di andare.",until:"Fino al",more:"Scopri di più",m_A:"Case d’asta",from:"Dal",sec_G:"Mostre in galleria",sec_G_p:"Le mostre nelle gallerie milanesi: cambiano spesso, meglio non lasciarsele scappare.",sec_M:"Musei e istituzioni",sec_M_p:"Le grandi mostre, aperte per mesi.",sec_A:"Case d’asta",sec_A_p:"Esposizioni e aste, spesso aperte al pubblico.",
+note_events:"Gli eventi arrivano dal nostro Instagram, @art_collectorsclub. Date e orari possono cambiare: meglio controllare con la sede prima di andare.",until:"Fino al",more:"Scopri di più",m_A:"Case d’asta",from:"Dal",sec_G:"Mostre in galleria",sec_G_p:"Le mostre nelle gallerie milanesi cambiano spesso, meglio non lasciarsele scappare.",sec_M:"Musei e istituzioni",sec_M_p:"Le grandi mostre, aperte per mesi.",sec_A:"Case d’asta",sec_A_p:"Esposizioni e aste, spesso aperte al pubblico.",
 m_All:"Tutti",partner_note:"Gallerie e musei partner sono messi in evidenza sulla mappa.",partner_badge:"Partner",m_G:"Gallerie",m_M:"Musei e fondazioni",
 sel_h:"Scegli un luogo",sel_p:"Tocca un punto sulla mappa o un nome nell’elenco per vedere l’indirizzo.",directions:"Come arrivare",
 note_map:"Mappa illustrata del centro di Milano. Le posizioni sono indicative: per l’indirizzo esatto usa «Come arrivare».",
@@ -258,11 +259,11 @@ about_2:"Col tempo mi sono accorta che, per sapere cosa succede nel mondo dell�
 about_3:"Ho creato questo sito, e presto anche un’app, per raccogliere tutto in un unico posto. L’idea è semplice: rendere più facile scoprire mostre, inaugurazioni, incontri, fiere e tutto ciò che ruota attorno all’arte, per appassionati, collezionisti, addetti ai lavori e semplici curiosi, senza dover passare al setaccio ogni giorno decine di fonti diverse.",
 about_4:"Unisciti a noi e scopri gli eventi più belli di Milano. E se sei una galleria, un museo o un’istituzione, scrivici: saremo felici di segnalare i tuoi eventi.",
 pitch_h:"Perché gallerie, musei e istituzioni scelgono di esserci",
-pitch_lead:"The Art Collectors Club è una guida gratuita per chi a Milano cerca attivamente cosa vedere. Pubblicando qui i vostri eventi, arrivate dritti a queste persone.",
+pitch_lead:"The Art Collectors Club è una guida gratuita dedicata a chi desidera scoprire e approfondire l’offerta artistica e culturale di Milano. Pubblicando qui i vostri eventi, potrete raggiungere un pubblico attento e realmente interessato alla vostra programmazione.",pitch_why:"Oggi inaugurazioni, mostre e incontri vengono comunicati attraverso newsletter, mailing list, storie su Instagram e gruppi WhatsApp, e molte informazioni finiscono per perdersi. Questi canali, frammentati e dispersivi, non sono più sufficienti: serve un unico luogo in cui l’intera offerta artistica della città sia raccolta e facilmente accessibile.",
 b1_h:"Tutto in un unico posto",b1_p:"Collezionisti, curatori e appassionati non devono più rincorrere mailing list, Instagram e gruppi WhatsApp: trovano i vostri eventi nell’agenda che consultano davvero.",
-b2_h:"Un pubblico che partecipa",b2_p:"Chi ci segue lo fa per scoprire inaugurazioni, mostre e incontri: salva gli eventi, segue le sedi e riceve un promemoria prima di ogni inaugurazione.",
-b3_h:"Sulla mappa di Milano",b3_p:"Le sedi partner sono in evidenza sulla mappa: chi esce la sera può organizzarsi un giro tra le inaugurazioni e scoprire il vostro spazio.",
-b4_h:"Diventate partner fondatori",b4_p:"Partiamo da Milano con un primo gruppo di gallerie e istituzioni. Chi entra adesso contribuisce a dare forma al progetto ed è in evidenza fin dal primo giorno.",
+b2_h:"Un pubblico che partecipa",b2_p:"Un’occasione per entrare in contatto con un pubblico accomunato da un autentico interesse per l’arte. Chi consulta l’agenda può seguire le gallerie e le istituzioni di proprio interesse, selezionare gli appuntamenti e ricevere promemoria in vista degli eventi.",
+b3_h:"Sulla mappa di Milano",b3_p:"Una mappa interattiva per esplorare il panorama artistico milanese, scoprire nuovi spazi espositivi e costruire itinerari tra mostre, inaugurazioni e appuntamenti culturali.",
+b4_h:"Diventare partner fondatori",b4_p:"The Art Collectors Club nasce a Milano con l’intento di coinvolgere gallerie e istituzioni culturali fin dalle sue origini. I partner fondatori avranno l’opportunità di contribuire allo sviluppo del progetto e di accompagnarne la crescita sin dal suo esordio.",
 signup:"Segnalate i vostri eventi",mailsub:"Segnalazione eventi",city:"Milano",
 foot_about:"Una guida gratuita alle inaugurazioni, alle mostre e agli incontri d’arte a Milano.",contact:"Contatti",photos:"Foto",
 credits:"Foto dalle visite in galleria dell’Art Collectors Club a Milano.",
